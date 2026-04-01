@@ -2,40 +2,101 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    
 }
 body{
     cursor: cell;
     font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif
 }
 
-.logo{
-    margin-left: 60px;
-    cursor:grab;
+header{
+    background-color:#FFC303;
 }
 
+.logo img{
+    width: 120px;
+    height: auto;
+    margin-left: 60px;
+    color: #fff;
+}
+
+
+
+
+
+
 .navigation{
+    
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(255,255,255,0.1);
-    backdrop-filter: blur(25px);
 }
 
 .navigation > ul{
     display: flex;
     margin-right: 60px;
+    gap: 15px;
+
+    
 }
 
 .navigation > ul > li{
     list-style: none;
-    margin: 0 5px;
-    padding: 20px 0;
+    padding: 12px 20px;
+    border-radius: 5px;
+    position: relative;
 
+}
+
+
+.navigation > ul > li:hover >a{
+    color: #fff;
+    
 }
 
 .navigation > ul > li > a{
     text-decoration: none;
     cursor:copy;
-    
+    color: black;
+    font-size: 20px;
+    transition: 0.3s ease;
 
 }
+
+.dropdown-menu{
+    position: absolute;
+    left: 0;
+    top:100%;
+    opacity: 0;
+}
+
+.navigation >ul > li:hover .dropdown-menu{
+    opacity: 1;
+}
+
+
+.dropdown-menu > ul{
+   display: block;
+    
+}
+.dropdown-menu >ul > li{
+    
+    padding: 12px 20px;
+    list-style: none;
+}
+
+.dropdown-menu > ul > li > a{
+    text-decoration: none;
+    color: black;
+    transition: 0.3s ease;
+    font-size: 20px;
+}
+.dropdown-menu > ul > li:hover > a{
+    color: #fff;
+    display: inline-block;
+    transform: translateX(5px);
+}
+
+
+
+
