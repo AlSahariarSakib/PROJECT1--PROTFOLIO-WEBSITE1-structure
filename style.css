@@ -11,10 +11,11 @@ body{
 
 header{
     background-color:#FFC303;
+    height: 100vh;
 }
 
 .logo img{
-    width: 120px;
+    width: 130px;
     height: auto;
     margin-left: 60px;
     color: #fff;
@@ -26,40 +27,59 @@ header{
 
 
 .navigation{
-    
+    height: 12vh;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.navigation > ul{
+.navigation  ul{
     display: flex;
-    margin-right: 60px;
-    gap: 15px;
-
-    
+    gap: 15px;   
 }
 
-.navigation > ul > li{
+.navigation  ul  li{
     list-style: none;
-    padding: 12px 20px;
-    border-radius: 5px;
+    padding: 20px 20px;
     position: relative;
 
 }
 
 
-.navigation > ul > li:hover >a{
-    color: #fff;
-    
-}
-
-.navigation > ul > li > a{
+.navigation  ul  li  a{
     text-decoration: none;
     cursor:copy;
     color: black;
     font-size: 20px;
-    transition: 0.3s ease;
+    
+
+}
+
+.navigation  ul  li a:hover{
+    color: #fff;
+    
+}
+
+.navigation  ul li a{
+    display: inline-block;
+    position: relative;
+    
+}
+
+.navigation  ul li a::after{
+    position: absolute;
+    content:'';
+    height: 2px;
+    width: 0;
+    background-color: #fff;
+    left: 0;
+    bottom: -3px;
+    transition: .6s ease;
+    
+}
+
+.navigation  ul li a:hover::after{
+   width: 100%;
 
 }
 
@@ -68,35 +88,78 @@ header{
     left: 0;
     top:100%;
     opacity: 0;
+    border-radius: 10px;
+    visibility: hidden;
+    transition: 0.3s ease;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    z-index: 102;
+    
+   
 }
 
-.navigation >ul > li:hover .dropdown-menu{
+.navigation ul  li:hover .dropdown-menu{
     opacity: 1;
+    visibility: visible;
+
 }
 
 
-.dropdown-menu > ul{
+.dropdown-menu  ul{
    display: block;
     
 }
-.dropdown-menu >ul > li{
-    
+.dropdown-menu ul  li{
+    position: relative;
     padding: 12px 20px;
     list-style: none;
 }
 
-.dropdown-menu > ul > li > a{
+.dropdown-menu  ul  li  a{
     text-decoration: none;
     color: black;
     transition: 0.3s ease;
     font-size: 20px;
 }
-.dropdown-menu > ul > li:hover > a{
+.dropdown-menu  ul  li a:hover{
     color: #fff;
     display: inline-block;
     transform: translateX(5px);
 }
 
 
+.dropdown-menu2{
+    position: absolute;
+    top:0;
+    left: 100%;
+    opacity: 0;
+    border-radius: 10px;
+    visibility: hidden;
+    transition: 0.3s ease;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 105;
+}
+
+.dropdown-menu2 ul{
+    display: block;
+}
+
+.dropdown-menu ul li:hover .dropdown-menu2{
+    visibility: visible;
+    opacity: 1;
+    display: block;
+
+}
 
 
+.main-area img{
+    height: 88vh;
+    margin-right: 40px;
+   
+}
+.for-mainpic{
+    display: flex;
+    justify-content: flex-end;
+}
